@@ -1,0 +1,1051 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --bg: #0A0B0F;
+    --surface: #111318;
+    --elevated: #171A21;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --text: #F5F6F8;
+    --secondary: #A1A7B3;
+    --muted: #6B7280;
+    --accent: #7C8CFF;
+    --accent-hover: #93A0FF;
+    --accent-soft: rgba(124, 140, 255, 0.12);
+    --success: #34D399;
+    --success-soft: rgba(52, 211, 153, 0.12);
+    --warning: #FBBF24;
+    --warning-soft: rgba(251, 191, 36, 0.12);
+    --error: #F87171;
+    --error-soft: rgba(248, 113, 113, 0.12);
+
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-pill: 999px;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.25);
+    --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --duration: 180ms;
+}
+
+/* ==========================================================================
+   Global Reset & Typography
+   ========================================================================== */
+
+html,
+body,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background-color: var(--bg) !important;
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+
+code, pre, [data-testid="stCode"], [data-testid="stCode"] code {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+/* ==========================================================================
+   Chrome Hiding (Keep Sidebar Collapse / Expand Control Working)
+   ========================================================================== */
+
+#MainMenu,
+footer,
+[data-testid="stMainMenu"],
+[data-testid="stAppDeployButton"],
+.stAppDeployButton,
+[data-testid="stToolbarActions"] {
+    display: none !important;
+}
+
+[data-testid="stHeader"] {
+    background: transparent !important;
+    border-bottom: none !important;
+    height: 48px !important;
+    pointer-events: none;
+}
+
+[data-testid="stHeader"] [data-testid="stSidebarCollapseButton"],
+[data-testid="stHeader"] [data-testid="stExpandSidebarButton"],
+[data-testid="stHeader"] button {
+    pointer-events: auto;
+    color: var(--secondary) !important;
+    border-radius: var(--radius-sm) !important;
+    transition: background var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+
+[data-testid="stHeader"] button:hover {
+    background: var(--elevated) !important;
+    color: var(--text) !important;
+}
+
+/* ==========================================================================
+   Main Container Width & Spacing (4/8px Grid)
+   ========================================================================== */
+
+[data-testid="stMainBlockContainer"],
+.main .block-container {
+    max-width: 880px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-top: 24px !important;
+    padding-bottom: 112px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+}
+
+/* ==========================================================================
+   Sidebar Layout & Controls
+   ========================================================================== */
+
+[data-testid="stSidebar"] {
+    background-color: var(--surface) !important;
+    border-right: 1px solid var(--border) !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    padding-top: 16px;
+}
+
+.sr-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 2px 12px;
+}
+
+.sr-brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #7C8CFF 0%, #5865F2 100%);
+    color: #0A0B0F;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.sr-brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sr-brand-name {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1.25;
+}
+
+.sr-brand-tag {
+    font-size: 12px;
+    color: var(--secondary);
+    line-height: 1.3;
+}
+
+.sr-section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    margin: 16px 0 8px;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: var(--border) !important;
+    margin: 12px 0 !important;
+}
+
+/* API Key Card */
+.st-key-api-key-card {
+    background: var(--elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    box-shadow: var(--shadow-sm), var(--highlight-top);
+}
+
+.sr-api-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.sr-api-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.sr-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.sr-pill-success {
+    background: var(--success-soft);
+    color: var(--success);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+}
+
+.sr-pill-empty {
+    background: var(--warning-soft);
+    color: var(--warning);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+}
+
+.sr-pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Inputs & Textareas */
+[data-testid="stTextInput"] input {
+    background: var(--surface) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text) !important;
+    font-size: 14px !important;
+    transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+
+[data-testid="stTextInput"] input:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 2px var(--accent-soft) !important;
+}
+
+/* File Uploaders -> Dashed Dropzones */
+[data-testid="stFileUploader"] {
+    margin-bottom: 8px;
+}
+
+[data-testid="stFileUploader"] label p {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--text) !important;
+}
+
+[data-testid="stFileUploaderDropzone"] {
+    background: var(--bg) !important;
+    border: 1.5px dashed rgba(255, 255, 255, 0.14) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 14px 12px !important;
+    transition: border-color var(--duration) var(--ease), background var(--duration) var(--ease);
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    border-color: var(--accent) !important;
+    background: var(--accent-soft) !important;
+}
+
+[data-testid="stFileUploaderDropzoneInstructions"] span,
+[data-testid="stFileUploaderDropzoneInstructions"] small {
+    color: var(--secondary) !important;
+    font-size: 12px !important;
+}
+
+/* Style Streamlit's native uploaded file rows as pill chips */
+[data-testid="stFileUploaderFile"] {
+    background: var(--elevated) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-pill) !important;
+    padding: 4px 10px !important;
+    margin-top: 6px !important;
+}
+
+[data-testid="stFileUploaderFileName"] {
+    font-size: 12px !important;
+    color: var(--text) !important;
+}
+
+[data-testid="stFileUploaderFileData"] small {
+    font-size: 11px !important;
+    color: var(--secondary) !important;
+}
+
+.sr-file-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--elevated);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text);
+}
+
+.sr-file-chip-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 150px;
+}
+
+.sr-file-chip-size {
+    color: var(--secondary);
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+/* Indexed Doc List */
+.sr-indexed-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    background: var(--elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+}
+
+.sr-indexed-name {
+    color: var(--text);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sr-indexed-meta {
+    color: var(--secondary);
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+/* Metrics */
+[data-testid="stMetric"] {
+    background: var(--elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+}
+
+[data-testid="stMetricLabel"] p {
+    font-size: 12px !important;
+    color: var(--secondary) !important;
+}
+
+[data-testid="stMetricValue"] {
+    font-size: 24px !important;
+    font-weight: 600 !important;
+    color: var(--text) !important;
+    letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   Buttons & Micro-Interactions
+   ========================================================================== */
+
+[data-testid="stButton"] button,
+[data-testid="stDownloadButton"] button {
+    border-radius: var(--radius-sm) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    min-height: 38px;
+    transition:
+        background var(--duration) var(--ease),
+        border-color var(--duration) var(--ease),
+        transform var(--duration) var(--ease),
+        box-shadow var(--duration) var(--ease),
+        filter var(--duration) var(--ease) !important;
+}
+
+[data-testid="stButton"] button:active:not(:disabled),
+[data-testid="stDownloadButton"] button:active:not(:disabled) {
+    transform: scale(0.98) !important;
+}
+
+[data-testid="stButton"] button:focus-visible,
+[data-testid="stDownloadButton"] button:focus-visible {
+    outline: 2px solid var(--accent) !important;
+    outline-offset: 2px !important;
+}
+
+/* Primary Buttons */
+button[kind="primary"],
+[data-testid="stBaseButton-primary"] {
+    background-color: var(--accent) !important;
+    color: #0A0B0F !important;
+    border: 1px solid transparent !important;
+    font-weight: 600 !important;
+    box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+button[kind="primary"] *,
+[data-testid="stBaseButton-primary"] * {
+    color: #0A0B0F !important;
+}
+
+button[kind="primary"]:hover:not(:disabled),
+[data-testid="stBaseButton-primary"]:hover:not(:disabled) {
+    background-color: var(--accent-hover) !important;
+    filter: brightness(1.04);
+}
+
+button[kind="primary"]:disabled,
+[data-testid="stBaseButton-primary"]:disabled {
+    background-color: rgba(124, 140, 255, 0.2) !important;
+    color: rgba(245, 246, 248, 0.45) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+}
+
+button[kind="primary"]:disabled *,
+[data-testid="stBaseButton-primary"]:disabled * {
+    color: rgba(245, 246, 248, 0.45) !important;
+}
+
+/* Secondary Buttons */
+button[kind="secondary"],
+[data-testid="stBaseButton-secondary"] {
+    background-color: var(--elevated) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+button[kind="secondary"]:hover:not(:disabled),
+[data-testid="stBaseButton-secondary"]:hover:not(:disabled) {
+    background-color: #1D212B !important;
+    border-color: var(--border-strong) !important;
+}
+
+button[kind="secondary"]:disabled,
+[data-testid="stBaseButton-secondary"]:disabled {
+    opacity: 0.45 !important;
+    cursor: not-allowed !important;
+}
+
+/* ==========================================================================
+   Welcome Screen: Hero, Light Stepper & Example Prompt Grid
+   ========================================================================== */
+
+.sr-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 16px 0 24px;
+}
+
+.sr-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    border: 1px solid rgba(124, 140, 255, 0.25);
+    color: #B4BEFF;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.sr-hero-title {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    color: var(--text);
+    margin: 0 0 12px;
+}
+
+.sr-hero-subtitle {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--secondary);
+    max-width: 600px;
+    margin: 0;
+}
+
+/* Light Stepper */
+.sr-stepper {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 8px 0 28px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm), var(--highlight-top);
+}
+
+.sr-step {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+}
+
+.sr-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 36px;
+    right: -8px;
+    height: 1px;
+    background: var(--border-strong);
+    pointer-events: none;
+}
+
+.sr-step-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    background: var(--elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--secondary);
+}
+
+.sr-step-done .sr-step-circle {
+    background: var(--success-soft);
+    border-color: rgba(52, 211, 153, 0.4);
+    color: var(--success);
+}
+
+.sr-step-current .sr-step-circle {
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    color: #B4BEFF;
+    box-shadow: 0 0 0 3px rgba(124, 140, 255, 0.12);
+}
+
+.sr-step-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--surface);
+    padding-right: 8px;
+    position: relative;
+    z-index: 1;
+}
+
+.sr-step-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 2px;
+}
+
+.sr-step-desc {
+    font-size: 12px;
+    color: var(--secondary);
+    line-height: 1.4;
+}
+
+/* Example Prompt Cards (2x2 Grid, Full Text up to 2 Lines) */
+.sr-prompts-heading {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    text-align: center;
+    margin: 4px 0 12px;
+}
+
+.st-key-example-grid [data-testid="stButton"] button {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 14px 16px !important;
+    min-height: 68px !important;
+    height: auto !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    box-shadow: var(--shadow-sm), var(--highlight-top) !important;
+}
+
+.st-key-example-grid [data-testid="stButton"] button:hover {
+    transform: translateY(-2px);
+    background: var(--elevated) !important;
+    border-color: var(--accent) !important;
+    box-shadow: var(--shadow-md), var(--highlight-top) !important;
+}
+
+.st-key-example-grid [data-testid="stButton"] button [data-testid="stMarkdownContainer"] {
+    width: 100%;
+    text-align: left;
+}
+
+.st-key-example-grid [data-testid="stButton"] button p {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    line-height: 1.45 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: var(--text) !important;
+    margin: 0 !important;
+}
+
+.st-key-example-grid [data-testid="stButton"] button [data-testid="stIconMaterial"] {
+    color: var(--accent) !important;
+    margin-top: 1px;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Chat Messages, Markdown, Code & Sources
+   ========================================================================== */
+
+@keyframes srFadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+[data-testid="stChatMessage"] {
+    animation: srFadeSlideUp 200ms var(--ease) both;
+    padding: 14px 18px !important;
+    border-radius: var(--radius-md) !important;
+    margin-bottom: 12px !important;
+    gap: 14px !important;
+}
+
+/* User message sits on elevated surface */
+[data-testid="stChatMessage"][data-role="user"] {
+    background-color: var(--elevated) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-sm), var(--highlight-top);
+}
+
+/* Assistant message has no background */
+[data-testid="stChatMessage"][data-role="assistant"] {
+    background-color: transparent !important;
+    border: none !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+}
+
+/* Custom avatars */
+[data-testid="stChatMessageAvatarUser"],
+[data-testid="stChatMessageAvatarAssistant"] {
+    border-radius: var(--radius-sm) !important;
+    width: 32px !important;
+    height: 32px !important;
+}
+
+[data-testid="stChatMessageAvatarUser"] {
+    background: var(--elevated) !important;
+    border: 1px solid var(--border-strong) !important;
+    color: var(--text) !important;
+}
+
+[data-testid="stChatMessageAvatarAssistant"] {
+    background: var(--accent-soft) !important;
+    border: 1px solid rgba(124, 140, 255, 0.3) !important;
+    color: var(--accent) !important;
+}
+
+/* Readable ~75ch measure & typography inside chat answers */
+[data-testid="stChatMessageContent"] {
+    max-width: 72ch;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+}
+
+[data-testid="stChatMessageContent"] h1 { font-size: 24px; margin: 18px 0 8px; }
+[data-testid="stChatMessageContent"] h2 { font-size: 18px; margin: 16px 0 8px; }
+[data-testid="stChatMessageContent"] h3 { font-size: 16px; margin: 14px 0 6px; }
+
+[data-testid="stChatMessageContent"] pre {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 12px 14px !important;
+    font-size: 13px !important;
+}
+
+[data-testid="stChatMessageContent"] code {
+    background: var(--elevated);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 13px;
+}
+
+[data-testid="stChatMessageContent"] pre code {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+[data-testid="stChatMessageContent"] table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+[data-testid="stChatMessageContent"] th,
+[data-testid="stChatMessageContent"] td {
+    border: 1px solid var(--border) !important;
+    padding: 8px 12px !important;
+}
+
+[data-testid="stChatMessageContent"] th {
+    background: var(--surface) !important;
+    color: var(--text);
+}
+
+/* Expander / Sources Panel */
+[data-testid="stExpander"] {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-md) !important;
+    margin-top: 8px;
+}
+
+[data-testid="stExpander"] summary {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--secondary) !important;
+}
+
+[data-testid="stExpander"] summary:hover {
+    color: var(--text) !important;
+}
+
+.sr-source-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.sr-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--elevated);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text);
+}
+
+.sr-chip-file {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+}
+
+.sr-chip-score-high {
+    background: var(--success-soft);
+    border-color: rgba(52, 211, 153, 0.28);
+    color: var(--success);
+}
+
+.sr-chip-score-mid {
+    background: var(--warning-soft);
+    border-color: rgba(251, 191, 36, 0.28);
+    color: var(--warning);
+}
+
+.sr-chip-score-low {
+    background: var(--error-soft);
+    border-color: rgba(248, 113, 113, 0.28);
+    color: var(--error);
+}
+
+.sr-source-excerpt {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--secondary);
+    padding: 8px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+}
+
+/* Action Bar Tightening */
+[class*="st-key-action-bar-"] [data-testid="stButton"] button {
+    min-height: 32px !important;
+    padding: 4px 12px !important;
+    font-size: 12px !important;
+    color: var(--secondary) !important;
+    white-space: nowrap !important;
+    min-width: max-content !important;
+}
+
+[class*="st-key-action-bar-"] [data-testid="stButton"] button:hover {
+    color: var(--text) !important;
+}
+
+/* ==========================================================================
+   Chat Input — Single Pill, Zero Double Border, Pinned to Bottom
+   ========================================================================== */
+
+[data-testid="stBottom"] {
+    background: linear-gradient(180deg, rgba(10, 11, 15, 0) 0%, var(--bg) 28%) !important;
+    padding-top: 12px !important;
+    padding-bottom: 14px !important;
+}
+
+[data-testid="stBottom"] > div {
+    max-width: 880px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+}
+
+[data-testid="stChatInput"] {
+    background: var(--surface) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 26px !important;
+    padding: 6px 8px 6px 18px !important;
+    min-height: 48px !important;
+    box-shadow: var(--shadow-md), var(--highlight-top) !important;
+    transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease) !important;
+}
+
+[data-testid="stChatInput"]:focus-within {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-md) !important;
+}
+
+/* Remove inner textarea border so there is NO double border */
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] textarea {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    color: var(--text) !important;
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+    min-height: 24px !important;
+}
+
+[data-testid="stChatInput"] textarea::placeholder {
+    color: var(--secondary) !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+[data-testid="stChatInputSubmitButton"] {
+    background-color: var(--accent) !important;
+    color: #0A0B0F !important;
+    border-radius: var(--radius-pill) !important;
+    width: 36px !important;
+    height: 36px !important;
+    transition: background var(--duration) var(--ease), transform var(--duration) var(--ease) !important;
+}
+
+[data-testid="stChatInputSubmitButton"]:hover:not(:disabled) {
+    background-color: var(--accent-hover) !important;
+}
+
+[data-testid="stChatInputSubmitButton"]:active:not(:disabled) {
+    transform: scale(0.95) !important;
+}
+
+[data-testid="stChatInputSubmitButton"]:disabled {
+    background-color: var(--elevated) !important;
+    color: var(--muted) !important;
+}
+
+/* ==========================================================================
+   Alerts / Empty & Error States
+   ========================================================================== */
+
+[data-testid="stAlert"] {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text) !important;
+}
+
+.sr-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 8px 0 12px;
+}
+
+.sr-banner-warn {
+    background: var(--warning-soft);
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    color: #FDE68A;
+}
+
+.sr-banner-info {
+    background: var(--accent-soft);
+    border: 1px solid rgba(124, 140, 255, 0.25);
+    color: #CBD5FF;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints: Tablet (768-1023px) & Mobile (<768px)
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+    [data-testid="stMainBlockContainer"],
+    .main .block-container {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .sr-stepper {
+        padding: 14px 16px;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 767px) {
+    [data-testid="stMainBlockContainer"],
+    .main .block-container {
+        padding-top: 12px !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        padding-bottom: 96px !important;
+    }
+
+    [data-testid="stBottom"] > div {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .sr-hero {
+        padding: 8px 0 16px;
+    }
+
+    .sr-hero-title {
+        font-size: 30px;
+    }
+
+    .sr-hero-subtitle {
+        font-size: 14px;
+    }
+
+    /* Stack stepper cleanly into 1 column on mobile */
+    .sr-stepper {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 14px;
+        margin-bottom: 20px;
+    }
+
+    .sr-step:not(:last-child)::after {
+        display: none;
+    }
+
+    /* Ensure 44px minimum tap targets on mobile */
+    [data-testid="stButton"] button,
+    [data-testid="stDownloadButton"] button {
+        min-height: 44px !important;
+    }
+
+    .st-key-example-grid [data-testid="stButton"] button {
+        min-height: 56px !important;
+        padding: 12px 14px !important;
+    }
+
+    /* Prevent horizontal overflow */
+    [data-testid="stAppViewContainer"] {
+        overflow-x: clip !important;
+    }
+
+    [data-testid="stChatInput"] {
+        padding: 4px 6px 4px 12px !important;
+    }
+
+    [data-testid="stChatInput"] textarea {
+        font-size: 13px !important;
+    }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

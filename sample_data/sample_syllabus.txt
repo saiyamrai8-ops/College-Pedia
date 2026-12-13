@@ -1,0 +1,42 @@
+COURSE SYLLABUS: CS301 - OPERATING SYSTEMS & SYSTEM PROGRAMMING
+Semester: 5th Semester B.Tech / B.E. Computer Science & Engineering
+Total Credits: 4 | Total Marks: 100 (End-Sem: 60, Mid-Sem: 20, Internal/Assignments: 20)
+
+COURSE OBJECTIVES:
+1. Understand core abstractions of operating systems: processes, threads, virtual memory, and file systems.
+2. Analyze CPU scheduling algorithms, synchronization primitives, and deadlock management.
+3. Learn memory management techniques including paging, segmentation, and virtual memory.
+
+UNIT 1: INTRODUCTION & OPERATING SYSTEM STRUCTURES (Weightage: ~15%)
+- Evolution of OS: Batch, Multi-programmed, Time-sharing, Distributed, and Real-time systems.
+- System calls, Dual-mode operation (User mode vs Kernel mode), System programs.
+- OS Architecture: Monolithic, Microkernel, Layered, and Modular architectures.
+- Boot process, Interrupt handling mechanism.
+
+UNIT 2: PROCESS MANAGEMENT & CPU SCHEDULING (Weightage: ~25%)
+- Process Concept: PCB (Process Control Block), Process states, Context switching.
+- Threads: User threads vs Kernel threads, Multi-threading models (Many-to-One, One-to-One, Many-to-Many).
+- CPU Scheduling Criteria: Turnaround time, Waiting time, Response time, Throughput.
+- Scheduling Algorithms: FCFS, SJF (Preemptive and Non-preemptive), Priority Scheduling, Round Robin (RR), Multi-level Queue Scheduling. Numerical problem solving on Gantt charts.
+
+UNIT 3: PROCESS SYNCHRONIZATION & DEADLOCKS (Weightage: ~25%)
+- Critical Section Problem, Peterson's Solution, Hardware support (TestAndSet, Swap).
+- Semaphores (Counting and Binary), Mutex locks. Classic synchronization problems: Producer-Consumer (Bounded-Buffer), Readers-Writers problem, Dining Philosophers problem.
+- Deadlocks: Necessary conditions for deadlock (Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait).
+- Deadlock Handling: Deadlock Prevention, Deadlock Avoidance (Banker's Algorithm with safe state verification), Deadlock Detection and Recovery.
+
+UNIT 4: MEMORY MANAGEMENT & VIRTUAL MEMORY (Weightage: ~20%)
+- Logical vs Physical Address Space, Swapping, Contiguous memory allocation (First-Fit, Best-Fit, Worst-Fit), Fragmentation (Internal and External).
+- Paging: Page table structure, Hardware implementation of page table, TLB (Translation Lookaside Buffer), Hit ratio and Effective Memory Access Time (EMAT).
+- Segmentation: Basic method, Segment table.
+- Virtual Memory: Demand Paging, Page Fault Handling routine.
+- Page Replacement Algorithms: FIFO, Optimal (OPT/Belady's anomaly), Least Recently Used (LRU), Second-Chance (Clock).
+
+UNIT 5: STORAGE MANAGEMENT & FILE SYSTEMS (Weightage: ~15%)
+- File Concept, Access methods (Sequential, Direct, Indexed), Directory structures.
+- File system implementation, Allocation methods: Contiguous, Linked, and Indexed allocation. Free space management (Bit vector, Linked list).
+- Disk Scheduling Algorithms: FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK.
+
+PRESCRIBED TEXTBOOKS:
+1. "Operating System Concepts" by Abraham Silberschatz, Peter Baer Galvin, and Greg Gagne, 10th Edition, Wiley.
+2. "Modern Operating Systems" by Andrew S. Tanenbaum, 4th Edition, Pearson.
